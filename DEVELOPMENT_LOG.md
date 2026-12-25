@@ -222,3 +222,22 @@ Results:
 
 ### Next Task
 [Next action]
+
+
+
+
+
+
+## Session 4: PostgreSQL Row-Level Security
+
+- Created migration `003_tenant_rls.sql`.
+- Enabled and forced RLS on six tenant-scoped tables:
+  tenants, tenant_memberships, departments, tickets,
+  ticket_comments, ticket_status_history.
+- Added tenant isolation policies.
+- Granted the application database role limited table permissions.
+- Created `tenant_rls_test.sql`.
+- Verified tenant-specific reads, cross-tenant insert blocking,
+  and cross-tenant read/update isolation.
+- Verified transaction rollback and test-data cleanup.
+- Result: All RLS test checks passed.

@@ -372,3 +372,15 @@ The application database user is separate from the PostgreSQL administrative use
 - Vector search integration.
 
 **Current Status:** Initial database schema is implemented and tested. Full application-level and database-level tenant isolation is not yet complete.
+
+
+
+### Row-Level Security Status
+
+- RLS is enabled and forced on all six tenant-scoped tables.
+- Tenant isolation policies use `app.current_tenant`.
+- Policies are verified using the `resolveai_app` database role.
+- Cross-tenant read, insert, and update tests passed.
+- Backend must set tenant context only after validating the
+  authenticated user's tenant membership.
+- RLS provides tenant isolation; it does not replace RBAC.
